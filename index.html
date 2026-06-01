@@ -3,808 +3,690 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Download Aplikasi Siswa — AONE Smart CBT</title>
+<title>Download AONE Smart CBT — Aplikasi Siswa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4faf7;
+  --bg2:#ffffff;
+  --bg3:#e8f5ef;
+  --text:#0a2318;
+  --text2:#3a6050;
+  --text3:#6a9080;
+  --green:#1a9e6f;
+  --green2:#0d7050;
+  --green3:#e2f5ed;
+  --amber:#f59e0b;
+  --amber2:#d97706;
+  --amber3:#fffbeb;
+  --border:rgba(26,158,111,0.15);
+  --border2:rgba(26,158,111,0.28);
+  --shadow:0 2px 20px rgba(10,35,24,0.08);
+  --shadow2:0 8px 40px rgba(10,35,24,0.14);
+  --radius:14px;
+  --radius2:20px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0c1f16;
+    --bg2:#122318;
+    --bg3:#0f2a1c;
+    --text:#e2f5ed;
+    --text2:#8dccb0;
+    --text3:#5a9478;
+    --green:#22c48a;
+    --green2:#1aa876;
+    --green3:#0f2a1c;
+    --border:rgba(34,196,138,0.15);
+    --border2:rgba(34,196,138,0.3);
+    --amber:#fbbf24;
+    --amber2:#f59e0b;
+    --amber3:#1a1400;
+    --shadow:0 2px 20px rgba(0,0,0,0.3);
+    --shadow2:0 8px 40px rgba(0,0,0,0.4);
+  }
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 
-  body {
-    font-family: 'Nunito', 'Segoe UI', sans-serif;
-    background: #f0f9f5;
-    color: #0a2e22;
-    -webkit-font-smoothing: antialiased;
-  }
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer-bar{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes ripple{0%{transform:scale(0);opacity:.5}100%{transform:scale(4);opacity:0}}
+@keyframes badge-shine{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes count-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-  /* ── Animations ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50%       { transform: scale(1.06); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50%       { transform: translateY(-8px); }
-  }
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateX(-16px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes shimmer {
-    0% { background-position: -200% center; }
-    100% { background-position: 200% center; }
-  }
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:300;
+  background:rgba(244,250,247,.9);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);
+  padding:0 20px;height:58px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+@media(prefers-color-scheme:dark){nav{background:rgba(12,31,22,.9)}}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(26,158,111,.35);
+}
+.nav-logo-icon i{font-size:20px;color:#fff}
+.nav-logo-text{font-size:14px;font-weight:800;color:var(--text)}
+.nav-dl{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 18px;border-radius:10px;
+  background:var(--green);color:#fff;border:none;
+  font-size:12px;font-weight:700;font-family:inherit;
+  cursor:pointer;text-decoration:none;
+  transition:background .15s,transform .15s;
+  position:relative;overflow:hidden;
+}
+.nav-dl:hover{background:var(--green2);transform:translateY(-1px)}
+.nav-dl i{font-size:16px}
 
-  .fade-up { animation: fadeUp 0.6s ease both; }
-  .fade-up-1 { animation-delay: 0.05s; }
-  .fade-up-2 { animation-delay: 0.15s; }
-  .fade-up-3 { animation-delay: 0.25s; }
-  .fade-up-4 { animation-delay: 0.35s; }
-  .fade-up-5 { animation-delay: 0.45s; }
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(160deg,var(--bg3) 0%,var(--bg) 60%);
+  padding:60px 20px 0;text-align:center;overflow:hidden;position:relative;
+}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35}
+.orb1{width:400px;height:400px;top:-100px;right:-100px;background:radial-gradient(var(--green),transparent 70%);animation:float 7s ease-in-out infinite}
+.orb2{width:300px;height:300px;bottom:-80px;left:-80px;background:radial-gradient(#3b82f6,transparent 70%);animation:float 9s ease-in-out infinite reverse}
+.orb3{width:180px;height:180px;top:40%;left:5%;background:radial-gradient(var(--amber),transparent 70%);animation:float 11s ease-in-out infinite}
 
-  /* ── NAV ── */
-  .nav {
-    position: sticky; top: 0; z-index: 200;
-    background: rgba(240,249,245,0.92);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(29,158,117,0.15);
-    padding: 12px 24px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-  .nav-brand {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 15px; font-weight: 900; color: #0a2e22;
-    letter-spacing: -0.3px;
-  }
-  .nav-icon {
-    width: 34px; height: 34px; border-radius: 10px;
-    background: linear-gradient(135deg, #1d9e75, #0f6e56);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .nav-icon i { font-size: 18px; color: #fff; }
-  .nav-btn {
-    display: flex; align-items: center; gap: 6px;
-    padding: 8px 18px; border-radius: 10px; border: none;
-    background: #1d9e75; color: #fff;
-    font-size: 12px; font-weight: 800; cursor: pointer;
-    letter-spacing: 0.03em; font-family: inherit;
-    text-decoration: none;
-    transition: background 0.15s, transform 0.15s;
-  }
-  .nav-btn:hover { background: #0f6e56; transform: translateY(-1px); }
+.hero-inner{position:relative;z-index:1;animation:fadeUp .7s ease both}
 
-  /* ── HERO ── */
-  .hero {
-    background: linear-gradient(170deg, #e8f5ef 0%, #d4eee4 55%, #dceef8 100%);
-    padding: 56px 24px 0;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .orb {
-    position: absolute; border-radius: 50%;
-    pointer-events: none;
-  }
-  .orb-1 {
-    width: 320px; height: 320px; top: -80px; right: -80px;
-    background: radial-gradient(circle, rgba(29,158,117,0.12) 0%, transparent 70%);
-    animation: float 6s ease-in-out infinite;
-  }
-  .orb-2 {
-    width: 240px; height: 240px; bottom: -40px; left: -60px;
-    background: radial-gradient(circle, rgba(56,139,253,0.10) 0%, transparent 70%);
-    animation: float 8s ease-in-out infinite reverse;
-  }
-  .orb-3 {
-    width: 160px; height: 160px; top: 40%; left: 10%;
-    background: radial-gradient(circle, rgba(29,158,117,0.06) 0%, transparent 70%);
-    animation: float 10s ease-in-out infinite;
-  }
+.badge-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green3);border:1px solid var(--border2);
+  color:var(--green);font-size:11px;font-weight:700;
+  padding:6px 16px;border-radius:100px;margin-bottom:24px;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse-dot 2s ease-in-out infinite}
 
-  .badge {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: #1d9e75; color: #e1f5ee;
-    font-size: 11px; font-weight: 800;
-    padding: 5px 16px; border-radius: 20px;
-    margin-bottom: 22px; letter-spacing: 0.07em;
-  }
-  .badge-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: #7dd3b0; display: inline-block;
-    animation: pulse 2s ease-in-out infinite;
-  }
+h1{font-size:clamp(28px,7vw,48px);font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin-bottom:18px;color:var(--text)}
+h1 em{color:var(--green);font-style:normal}
+.hero-sub{font-size:15px;color:var(--text2);line-height:1.7;max-width:440px;margin:0 auto 40px;font-weight:500}
 
-  .hero-title {
-    font-size: clamp(24px, 6vw, 42px);
-    font-weight: 900; color: #0a2e22;
-    letter-spacing: -1.5px; line-height: 1.12;
-    margin-bottom: 16px;
-  }
-  .hero-title em { color: #1d9e75; font-style: normal; }
-  .hero-sub {
-    font-size: 15px; color: #2d5a4a; line-height: 1.75;
-    max-width: 420px; margin: 0 auto 36px;
-    font-weight: 600;
-  }
+/* ── CARDS WRAP ── */
+.cards-wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 
-  /* ── DOWNLOAD CARD ── */
-  .dl-card-wrap { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-  .dl-card {
-    background: #fff;
-    border-radius: 24px;
-    border: 1.5px solid rgba(29,158,117,0.2);
-    overflow: hidden;
-    box-shadow: 0 12px 60px rgba(10,46,34,0.12);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  .dl-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 72px rgba(10,46,34,0.16);
-  }
-  .dl-card-top { height: 4px; background: linear-gradient(90deg, #1d9e75, #38b2ac, #3b82f6); }
-  .dl-card-body { padding: 28px 28px 24px; }
+/* ── DOWNLOAD CARD ── */
+.dl-card{
+  background:var(--bg2);border-radius:var(--radius2);
+  border:1px solid var(--border);box-shadow:var(--shadow2);
+  overflow:hidden;transition:transform .3s,box-shadow .3s;
+}
+.dl-card:hover{transform:translateY(-5px);box-shadow:0 24px 72px rgba(10,35,24,.18)}
+.card-stripe{height:3px;background:linear-gradient(90deg,var(--green) 0%,#38b2ac 50%,#3b82f6 100%)}
 
-  .dl-app-info { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
-  .dl-app-icon {
-    width: 60px; height: 60px; border-radius: 16px;
-    background: linear-gradient(135deg, #1d9e75, #0a5c40);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; box-shadow: 0 6px 20px rgba(29,158,117,0.3);
-  }
-  .dl-app-icon i { font-size: 30px; color: #fff; }
-  .dl-app-name { font-size: 18px; font-weight: 900; color: #0a2e22; margin-bottom: 3px; }
-  .dl-app-meta { font-size: 12px; color: #5a7a6a; font-weight: 600; }
-  .dl-app-rating { display: flex; align-items: center; gap: 4px; margin-top: 5px; }
-  .dl-app-rating i { font-size: 13px; color: #f59e0b; }
-  .dl-app-rating span { font-size: 11px; color: #5a7a6a; font-weight: 700; }
+.card-body{padding:26px 26px 22px}
 
-  .dl-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
-  .dl-spec {
-    background: #f0faf5; border-radius: 12px; padding: 12px 8px;
-    text-align: center; border: 1px solid rgba(29,158,117,0.1);
-  }
-  .dl-spec i { font-size: 18px; color: #1d9e75; display: block; margin-bottom: 5px; }
-  .dl-spec-val { font-size: 13px; font-weight: 800; color: #0a2e22; }
-  .dl-spec-key { font-size: 10px; color: #5a7a6a; font-weight: 600; letter-spacing: 0.04em; margin-top: 2px; }
+.app-info{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.app-icon{
+  width:62px;height:62px;border-radius:18px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(26,158,111,.3);
+}
+.app-icon i{font-size:32px;color:#fff}
+.app-name{font-size:17px;font-weight:800;color:var(--text);margin-bottom:3px}
+.app-meta{font-size:12px;color:var(--text3);font-weight:600}
+.stars{display:flex;align-items:center;gap:3px;margin-top:4px}
+.stars i{font-size:12px;color:var(--amber)}
+.stars span{font-size:11px;color:var(--text3);font-weight:600;margin-left:3px}
 
-  .btn-download {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; padding: 15px; border-radius: 14px; border: none;
-    background: #1d9e75; color: #fff;
-    font-size: 15px; font-weight: 800; cursor: pointer;
-    font-family: inherit; letter-spacing: 0.04em;
-    box-shadow: 0 6px 24px rgba(29,158,117,0.35);
-    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
-    text-decoration: none;
-  }
-  .btn-download:hover {
-    background: #0f6e56;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(29,158,117,0.45);
-  }
-  .btn-download i { font-size: 20px; }
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}
+.spec{
+  background:var(--green3);border:1px solid var(--border);
+  border-radius:12px;padding:12px 8px;text-align:center;
+  transition:border-color .15s,transform .15s;
+}
+.spec:hover{border-color:var(--border2);transform:translateY(-1px)}
+.spec i{font-size:20px;color:var(--green);display:block;margin-bottom:5px}
+.spec-val{font-size:13px;font-weight:800;color:var(--text)}
+.spec-key{font-size:10px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
 
-  .dl-hint {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-size: 11px; color: #8aaa9a; font-weight: 600; margin-top: 14px;
-  }
-  .dl-hint i { font-size: 14px; }
+/* ── DOWNLOAD BUTTON ── */
+.btn-dl{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:15px;border-radius:13px;border:none;
+  background:var(--green);color:#fff;
+  font-size:15px;font-weight:800;font-family:inherit;
+  cursor:pointer;text-decoration:none;letter-spacing:.03em;
+  box-shadow:0 6px 24px rgba(26,158,111,.35);
+  transition:background .15s,transform .15s,box-shadow .15s;
+  position:relative;overflow:hidden;
+}
+.btn-dl::after{
+  content:'';position:absolute;top:50%;left:50%;
+  width:0;height:0;background:rgba(255,255,255,.2);
+  border-radius:50%;transform:translate(-50%,-50%);
+  transition:width .4s,height .4s,opacity .4s;
+}
+.btn-dl:active::after{width:300px;height:300px;opacity:0}
+.btn-dl:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(26,158,111,.45)}
+.btn-dl i{font-size:20px}
+.btn-dl.loading{opacity:.7;pointer-events:none}
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
 
-  .dl-card-footer {
-    background: #f8fdfb; border-top: 1px solid rgba(29,158,117,0.1);
-    padding: 14px 28px;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .dev-avatar {
-    width: 38px; height: 38px; border-radius: 50%;
-    background: linear-gradient(135deg, #1d9e75, #0a5c40);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 900; color: #fff;
-    flex-shrink: 0; border: 2px solid rgba(29,158,117,0.3);
-  }
-  .dev-name { font-size: 12px; font-weight: 800; color: #1a3a2a; }
-  .dev-role { font-size: 10px; color: #5a7a6a; font-weight: 600; }
+/* ── QR SECTION ── */
+.qr-toggle{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-top:14px;font-size:12px;color:var(--text3);font-weight:600;
+  cursor:pointer;user-select:none;transition:color .15s;background:none;border:none;
+  font-family:inherit;padding:4px 8px;border-radius:8px;width:100%;
+}
+.qr-toggle:hover{color:var(--green);background:var(--green3)}
+.qr-toggle i{font-size:16px;transition:transform .3s}
+.qr-toggle.open i.ti-qrcode~i{transform:rotate(180deg)}
 
-  /* ── UPDATE CARD ── */
-  .update-card {
-    background: #fff;
-    border-radius: 24px;
-    border: 1.5px solid rgba(245,158,11,0.35);
-    overflow: hidden;
-    box-shadow: 0 12px 60px rgba(10,46,34,0.10);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    position: relative;
-  }
-  .update-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 72px rgba(245,158,11,0.18);
-  }
-  .update-card-top { height: 4px; background: linear-gradient(90deg, #f59e0b, #ef4444, #f97316); }
-  .update-card-body { padding: 22px 28px 20px; }
+.qr-box{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.4,0,.2,1),opacity .3s;
+  opacity:0;
+}
+.qr-box.open{max-height:260px;opacity:1}
+.qr-inner{padding:20px 0 4px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.qr-frame{
+  background:var(--bg2);padding:12px;border-radius:14px;
+  border:1px solid var(--border2);box-shadow:var(--shadow);
+}
+.qr-label{font-size:11px;color:var(--text3);font-weight:600}
 
-  .update-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 14px;
-  }
-  .update-title-row { display: flex; align-items: center; gap: 10px; }
-  .update-icon {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; box-shadow: 0 4px 14px rgba(245,158,11,0.35);
-  }
-  .update-icon i { font-size: 22px; color: #fff; }
-  .update-name { font-size: 15px; font-weight: 900; color: #0a2e22; }
-  .update-sub  { font-size: 11px; color: #5a7a6a; font-weight: 600; margin-top: 1px; }
+/* ── CARD FOOTER ── */
+.card-footer{
+  background:var(--bg3);border-top:1px solid var(--border);
+  padding:14px 26px;display:flex;align-items:center;gap:12px;
+}
+.dev-av{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;color:#fff;
+  border:2px solid var(--border2);
+}
+.dev-name{font-size:12px;font-weight:800;color:var(--text)}
+.dev-role{font-size:11px;color:var(--text3);font-weight:500}
 
-  .badge-new {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: linear-gradient(90deg, #f59e0b, #ef4444);
-    background-size: 200% auto;
-    animation: shimmer 2.5s linear infinite;
-    color: #fff; font-size: 10px; font-weight: 900;
-    padding: 4px 12px; border-radius: 20px; letter-spacing: 0.08em;
-    flex-shrink: 0;
-  }
-  .badge-new i { font-size: 12px; }
+/* ── UPDATE CARD ── */
+.update-card{
+  background:var(--bg2);border-radius:var(--radius2);
+  border:1px solid rgba(245,158,11,.25);box-shadow:var(--shadow);
+  overflow:hidden;transition:transform .3s,box-shadow .3s;
+}
+.update-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(245,158,11,.15)}
+.amber-stripe{height:3px;background:linear-gradient(90deg,#f59e0b,#ef4444,#f97316)}
 
-  .update-changelog {
-    background: #fffbeb; border: 1px solid rgba(245,158,11,0.2);
-    border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;
-  }
-  .update-changelog-title {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 11px; font-weight: 800; color: #92400e;
-    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
-  }
-  .update-changelog-title i { font-size: 14px; color: #f59e0b; }
-  .update-changelog ul {
-    list-style: none; display: flex; flex-direction: column; gap: 6px;
-  }
-  .update-changelog li {
-    display: flex; align-items: flex-start; gap: 8px;
-    font-size: 12px; color: #78350f; font-weight: 700; line-height: 1.5;
-  }
-  .update-changelog li::before {
-    content: "✦"; font-size: 10px; color: #f59e0b;
-    margin-top: 2px; flex-shrink: 0;
-  }
+.update-body{padding:22px 26px 20px}
+.update-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.update-info-row{display:flex;align-items:center;gap:12px}
+.update-ico{
+  width:46px;height:46px;border-radius:13px;flex-shrink:0;
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(245,158,11,.35);
+}
+.update-ico i{font-size:24px;color:#fff}
+.update-title{font-size:15px;font-weight:800;color:var(--text)}
+.update-sub{font-size:11px;color:var(--text3);font-weight:500;margin-top:2px}
 
-  .version-compare {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
-  }
-  .ver-chip {
-    flex: 1; padding: 8px 12px; border-radius: 10px;
-    text-align: center;
-  }
-  .ver-chip.old {
-    background: #f3f4f6; border: 1px solid #e5e7eb;
-  }
-  .ver-chip.new-ver {
-    background: #ecfdf5; border: 1px solid rgba(29,158,117,0.25);
-  }
-  .ver-label { font-size: 10px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.06em; }
-  .ver-num   { font-size: 15px; font-weight: 900; color: #0a2e22; margin-top: 2px; }
-  .ver-chip.new-ver .ver-num { color: #1d9e75; }
-  .ver-arrow { font-size: 20px; color: #f59e0b; flex-shrink: 0; }
+.badge-new{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(90deg,#f59e0b,#ef4444);
+  color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;
+  padding:4px 12px;border-radius:100px;flex-shrink:0;
+  animation:badge-shine 2s ease-in-out infinite;
+}
+.badge-new i{font-size:11px}
 
-  .btn-update {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%; padding: 15px; border-radius: 14px; border: none;
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
-    font-family: inherit; letter-spacing: 0.04em;
-    box-shadow: 0 6px 24px rgba(245,158,11,0.4);
-    transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s;
-    text-decoration: none;
-  }
-  .btn-update:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(245,158,11,0.5);
-  }
-  .btn-update i { font-size: 20px; }
+.ver-row{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.ver-chip{flex:1;padding:10px 12px;border-radius:11px;text-align:center}
+.ver-old{background:var(--bg3);border:1px solid var(--border)}
+.ver-new{background:var(--green3);border:1px solid var(--border2)}
+.ver-lbl{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.ver-num{font-size:16px;font-weight:900;color:var(--text);margin-top:2px}
+.ver-new .ver-num{color:var(--green)}
+.ver-arrow{font-size:22px;color:var(--amber);flex-shrink:0}
 
-  .update-hint {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-size: 11px; color: #b0956a; font-weight: 600; margin-top: 12px;
-  }
-  .update-hint i { font-size: 14px; }
+.changelog{
+  background:var(--amber3);border:1px solid rgba(245,158,11,.2);
+  border-radius:12px;padding:14px 16px;margin-bottom:16px;
+}
+.changelog-hd{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:800;color:#92400e;
+  text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;
+}
+@media(prefers-color-scheme:dark){.changelog-hd{color:#fbbf24}}
+.changelog-hd i{font-size:15px;color:var(--amber)}
+.changelog ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.changelog li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:12px;color:#78350f;font-weight:600;line-height:1.5;
+}
+@media(prefers-color-scheme:dark){.changelog li{color:#fcd34d}}
+.changelog li::before{content:"✦";font-size:9px;color:var(--amber);margin-top:3px;flex-shrink:0}
 
-  /* ── MOCK SCREENSHOT ── */
-  .app-preview {
-    max-width: 520px; margin: 36px auto 0;
-    position: relative;
-  }
-  .phone-frame {
-    background: #0a2e22; border-radius: 40px 40px 0 0;
-    padding: 16px 16px 0;
-    box-shadow: 0 -8px 50px rgba(10,46,34,0.2);
-    border: 1.5px solid rgba(29,158,117,0.25);
-    border-bottom: none;
-  }
-  .phone-screen {
-    background: #f0f9f5; border-radius: 26px 26px 0 0;
-    overflow: hidden; min-height: 180px;
-    padding: 20px 18px 0;
-  }
-  .phone-screen-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .phone-screen-title { font-size: 13px; font-weight: 900; color: #0a2e22; }
-  .phone-screen-badge {
-    background: #1d9e75; color: #fff;
-    font-size: 9px; font-weight: 800; padding: 3px 8px;
-    border-radius: 20px; letter-spacing: 0.05em;
-  }
-  .phone-token-box {
-    background: #fff; border-radius: 12px; padding: 14px;
-    border: 1.5px solid rgba(29,158,117,0.2); margin-bottom: 12px;
-  }
-  .phone-token-label { font-size: 9px; color: #5a7a6a; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
-  .phone-token-input {
-    display: flex; align-items: center; justify-content: space-between;
-    background: #f0faf5; border-radius: 8px; padding: 10px 12px;
-  }
-  .phone-token-text { font-size: 18px; font-weight: 900; color: #1d9e75; letter-spacing: 4px; }
-  .phone-token-icon i { font-size: 16px; color: #1d9e75; }
-  .phone-start-btn {
-    background: #1d9e75; color: #fff; border-radius: 10px;
-    padding: 12px; text-align: center;
-    font-size: 12px; font-weight: 900; letter-spacing: 0.05em;
-  }
+.btn-update{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:14px;border-radius:13px;border:none;
+  background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;
+  font-size:14px;font-weight:800;font-family:inherit;
+  cursor:pointer;text-decoration:none;letter-spacing:.03em;
+  box-shadow:0 6px 24px rgba(245,158,11,.4);
+  transition:opacity .15s,transform .15s,box-shadow .15s;
+}
+.btn-update:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,158,11,.5)}
+.btn-update i{font-size:20px}
+.update-hint{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--text3);font-weight:500;margin-top:12px}
+.update-hint i{font-size:14px;color:var(--amber)}
 
-  /* ── STATS ── */
-  .stats-bar {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    background: #0f2d20;
-  }
-  .stat-item {
-    padding: 20px 12px; text-align: center;
-    border-right: 1px solid rgba(255,255,255,0.08);
-  }
-  .stat-item:last-child { border-right: none; }
-  .stat-num { font-size: 22px; font-weight: 900; color: #7dd3b0; line-height: 1; }
-  .stat-label { font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+/* ── PHONE MOCKUP ── */
+.mockup-wrap{max-width:360px;margin:44px auto 0;position:relative}
+.phone{
+  background:var(--text);border-radius:38px 38px 0 0;
+  padding:16px 16px 0;
+  box-shadow:0 -12px 60px rgba(10,35,24,.2);
+  border:1.5px solid var(--border2);border-bottom:none;
+}
+.screen{background:var(--bg);border-radius:24px 24px 0 0;overflow:hidden;padding:18px 16px 0}
+.screen-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.screen-nav-title{font-size:13px;font-weight:900;color:var(--text)}
+.screen-online{background:var(--green);color:#fff;font-size:9px;font-weight:800;padding:3px 9px;border-radius:100px}
+.token-box{background:var(--bg2);border-radius:12px;padding:14px;border:1.5px solid var(--border2);margin-bottom:10px}
+.token-lbl{font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px}
+.token-inp{display:flex;align-items:center;justify-content:space-between;background:var(--green3);border-radius:9px;padding:10px 12px}
+.token-txt{font-size:20px;font-weight:900;color:var(--green);letter-spacing:5px}
+.token-ico i{font-size:17px;color:var(--green)}
+.start-btn{background:var(--green);color:#fff;border-radius:10px;padding:12px;text-align:center;font-size:12px;font-weight:800}
 
-  /* ── SECTIONS ── */
-  .section { padding: 44px 24px; }
-  .section-label {
-    font-size: 11px; font-weight: 800; color: #1d9e75;
-    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px;
-  }
-  .section-title {
-    font-size: 22px; font-weight: 900; color: #0a2e22;
-    letter-spacing: -0.5px; margin-bottom: 6px;
-  }
-  .section-sub { font-size: 13px; color: #5a7a6a; font-weight: 600; margin-bottom: 28px; }
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--text)}
+.stat{padding:22px 10px;text-align:center;border-right:1px solid rgba(255,255,255,.07)}
+.stat:last-child{border-right:none}
+.stat-n{font-size:24px;font-weight:900;color:#7dd3b0;line-height:1}
+.stat-l{font-size:10px;color:rgba(255,255,255,.4);margin-top:5px;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 
-  .bg-white { background: #fff; }
-  .bg-green  { background: #f0faf5; border-top: 1px solid rgba(29,158,117,0.1); border-bottom: 1px solid rgba(29,158,117,0.1); }
+/* ── SECTIONS ── */
+.section{padding:48px 20px}
+.section-label{font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.section-title{font-size:24px;font-weight:900;color:var(--text);letter-spacing:-.5px;margin-bottom:6px}
+.section-sub{font-size:13px;color:var(--text2);font-weight:500;margin-bottom:30px;line-height:1.6}
+.bg-alt{background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.divider{height:1px;background:var(--border)}
 
-  /* ── STEPS ── */
-  .steps { display: flex; flex-direction: column; gap: 0; }
-  .step  { display: flex; gap: 18px; align-items: stretch; }
-  .step-left { display: flex; flex-direction: column; align-items: center; }
-  .step-num {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: #1d9e75; color: #fff;
-    font-size: 15px; font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; box-shadow: 0 4px 14px rgba(29,158,117,0.3);
-  }
-  .step-connector { width: 2px; background: rgba(29,158,117,0.2); flex: 1; margin: 6px 0; min-height: 20px; }
-  .step-body { padding-bottom: 28px; flex: 1; padding-top: 8px; }
-  .step-title { font-size: 15px; font-weight: 800; color: #0a2e22; margin-bottom: 4px; }
-  .step-desc  { font-size: 13px; color: #4a7a6a; line-height: 1.6; font-weight: 600; }
-  .step-warn  {
-    display: flex; align-items: flex-start; gap: 8px;
-    background: #fffbeb; border: 1px solid #fde68a;
-    border-radius: 10px; padding: 10px 12px; margin-top: 8px;
-    font-size: 12px; color: #92400e; font-weight: 700; line-height: 1.5;
-  }
-  .step-warn i { font-size: 16px; color: #f59e0b; flex-shrink: 0; margin-top: 1px; }
+/* ── STEPS ── */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:18px}
+.step-l{display:flex;flex-direction:column;align-items:center}
+.step-num{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:var(--green);color:#fff;font-size:15px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(26,158,111,.3);
+}
+.step-line{width:2px;background:var(--border2);flex:1;margin:6px 0;min-height:20px}
+.step-body{padding-bottom:28px;flex:1;padding-top:8px}
+.step-t{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.step-d{font-size:13px;color:var(--text2);line-height:1.65;font-weight:500}
+.step-warn{
+  display:flex;align-items:flex-start;gap:8px;
+  background:var(--amber3);border:1px solid rgba(245,158,11,.25);
+  border-radius:10px;padding:10px 12px;margin-top:10px;
+  font-size:12px;color:#92400e;font-weight:600;line-height:1.5;
+}
+@media(prefers-color-scheme:dark){.step-warn{color:#fcd34d}}
+.step-warn i{font-size:16px;color:var(--amber);flex-shrink:0;margin-top:1px}
 
-  /* ── TUTORIAL ── */
-  .tutorial-card {
-    background: linear-gradient(135deg, #0a2e22, #1d4a2e);
-    border-radius: 22px; padding: 26px 24px;
-  }
-  .tutorial-inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-  .yt-play {
-    width: 64px; height: 64px; border-radius: 50%;
-    background: #ff0000;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; cursor: pointer;
-    box-shadow: 0 6px 24px rgba(255,0,0,0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
-    text-decoration: none;
-  }
-  .yt-play:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(255,0,0,0.5); }
-  .yt-play i { font-size: 30px; color: #fff; margin-left: 3px; }
-  .tutorial-info { flex: 1; min-width: 180px; }
-  .tutorial-info h3 { font-size: 16px; font-weight: 900; color: #e1f5ee; margin-bottom: 6px; }
-  .tutorial-info p  { font-size: 12px; color: rgba(225,245,238,0.65); line-height: 1.6; font-weight: 600; }
-  .tutorial-link {
-    display: inline-flex; align-items: center; gap: 7px;
-    margin-top: 14px; padding: 8px 18px; border-radius: 20px;
-    background: rgba(125,211,176,0.15); color: #7dd3b0;
-    font-size: 12px; font-weight: 800; text-decoration: none; letter-spacing: 0.04em;
-    transition: background 0.15s;
-  }
-  .tutorial-link:hover { background: rgba(125,211,176,0.28); }
-  .tutorial-link i { font-size: 16px; }
+/* ── PERMISSIONS ── */
+.perms{display:flex;flex-direction:column;gap:12px}
+.perm{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 20px;
+  display:flex;gap:16px;align-items:flex-start;
+  transition:border-color .15s,transform .15s;
+}
+.perm:hover{border-color:var(--border2);transform:translateY(-2px)}
+.perm-n{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:900;color:#fff;
+}
+.perm-t{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.perm-d{font-size:12px;color:var(--text2);font-weight:500;line-height:1.55}
+.perm-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--green3);color:var(--green);
+  font-size:10px;font-weight:700;padding:3px 10px;
+  border-radius:100px;margin-top:7px;letter-spacing:.04em;
+}
 
-  /* ── REQUIREMENTS ── */
-  .reqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .req {
-    background: #fff; border: 1px solid rgba(29,158,117,0.15);
-    border-radius: 16px; padding: 18px 16px;
-    display: flex; align-items: flex-start; gap: 12px;
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .req:hover { border-color: rgba(29,158,117,0.4); transform: translateY(-2px); }
-  .req i { font-size: 24px; color: #1d9e75; flex-shrink: 0; }
-  .req-title { font-size: 13px; font-weight: 800; color: #0a2e22; margin-bottom: 3px; }
-  .req-desc  { font-size: 11px; color: #4a7a6a; font-weight: 600; line-height: 1.5; }
-  .tutorial-video {
-    width: 100%;
-    margin-bottom: 1rem;
-  }
-  .video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-    border-radius: 12px;
-  }
-  .video-wrapper iframe {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    border: none;
-  }
+/* ── VIDEO ── */
+.tut-card{background:linear-gradient(140deg,#0a2318,#163d24);border-radius:22px;padding:26px 24px;overflow:hidden}
+.vid-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:18px}
+.vid-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.tut-title{font-size:15px;font-weight:800;color:#e2f5ed;margin-bottom:6px}
+.tut-desc{font-size:12px;color:rgba(226,245,237,.6);line-height:1.6;font-weight:500}
+.tut-link{
+  display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+  padding:8px 18px;border-radius:100px;
+  background:rgba(125,211,176,.12);color:#7dd3b0;
+  font-size:12px;font-weight:700;text-decoration:none;
+  transition:background .15s;
+}
+.tut-link:hover{background:rgba(125,211,176,.22)}
+.tut-link i{font-size:17px}
 
-  /* ── FEATURES ── */
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  .feat {
-    background: #f0faf5; border: 1px solid rgba(29,158,117,0.15);
-    border-radius: 16px; padding: 20px;
-    display: flex; gap: 14px; align-items: flex-start;
-    transition: border-color 0.15s, transform 0.15s;
-  }
-  .feat:hover { border-color: rgba(29,158,117,0.35); transform: translateY(-2px); }
-  .feat i { font-size: 26px; color: #1d9e75; flex-shrink: 0; }
-  .feat-title { font-size: 13px; font-weight: 800; color: #0a2e22; margin-bottom: 4px; }
-  .feat-desc  { font-size: 12px; color: #4a7a6a; line-height: 1.55; font-weight: 600; }
+/* ── REQUIREMENTS ── */
+.reqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.req{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 16px;
+  display:flex;gap:12px;align-items:flex-start;
+  transition:border-color .15s,transform .15s;
+}
+.req:hover{border-color:var(--border2);transform:translateY(-2px)}
+.req i{font-size:26px;color:var(--green);flex-shrink:0}
+.req-t{font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px}
+.req-d{font-size:11px;color:var(--text2);font-weight:500;line-height:1.5}
 
-  /* ── FINAL CTA ── */
-  .cta-section {
-    padding: 44px 24px 52px;
-    background: #fff; text-align: center;
-    border-top: 1px solid rgba(29,158,117,0.1);
-  }
-  .cta-section h2 { font-size: 22px; font-weight: 900; color: #0a2e22; letter-spacing: -0.5px; margin-bottom: 8px; }
-  .cta-section p  { font-size: 13px; color: #4a7a6a; font-weight: 600; margin-bottom: 26px; }
-  .cta-buttons { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .btn-cta {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 16px 40px; border-radius: 16px; border: none;
-    background: #1d9e75; color: #fff;
-    font-size: 15px; font-weight: 800; cursor: pointer;
-    font-family: inherit; letter-spacing: 0.04em;
-    box-shadow: 0 8px 28px rgba(29,158,117,0.35);
-    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
-    text-decoration: none;
-  }
-  .btn-cta:hover { background: #0f6e56; transform: translateY(-2px); box-shadow: 0 16px 40px rgba(29,158,117,0.45); }
-  .btn-cta i { font-size: 20px; }
-  .btn-cta-update {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 36px; border-radius: 16px; border: 2px solid rgba(245,158,11,0.4);
-    background: transparent; color: #d97706;
-    font-size: 14px; font-weight: 800; cursor: pointer;
-    font-family: inherit; letter-spacing: 0.04em;
-    transition: all 0.15s;
-    text-decoration: none;
-  }
-  .btn-cta-update:hover {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #fff; border-color: transparent;
-    transform: translateY(-2px); box-shadow: 0 10px 28px rgba(245,158,11,0.4);
-  }
-  .btn-cta-update i { font-size: 18px; }
+/* ── FEATURES ── */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.feat{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  display:flex;gap:14px;
+  transition:border-color .15s,transform .15s;
+}
+.feat:hover{border-color:var(--border2);transform:translateY(-2px)}
+.feat i{font-size:28px;color:var(--green);flex-shrink:0}
+.feat-t{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+.feat-d{font-size:12px;color:var(--text2);line-height:1.55;font-weight:500}
 
-  /* ── FOOTER ── */
-  footer {
-    background: #0a2e22; padding: 28px 24px;
-    text-align: center;
-  }
-  .footer-brand { font-size: 16px; font-weight: 900; color: #e1f5ee; margin-bottom: 6px; letter-spacing: -0.3px; }
-  .footer-dev   { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
-  .footer-av {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: rgba(125,211,176,0.2); color: #7dd3b0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 900; border: 1.5px solid rgba(125,211,176,0.3);
-  }
-  .footer-name { font-size: 12px; font-weight: 800; color: rgba(225,245,238,0.8); }
-  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); font-weight: 600; }
-  .footer-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .footer-tag {
-    font-size: 10px; font-weight: 700; padding: 4px 12px; border-radius: 20px;
-    background: rgba(125,211,176,0.1); color: rgba(125,211,176,0.8); letter-spacing: 0.05em;
-  }
+/* ── CTA ── */
+.cta{padding:48px 20px 56px;text-align:center;border-top:1px solid var(--border)}
+.cta h2{font-size:24px;font-weight:900;color:var(--text);letter-spacing:-.5px;margin-bottom:8px}
+.cta p{font-size:13px;color:var(--text2);font-weight:500;margin-bottom:28px;line-height:1.6}
+.cta-btns{display:flex;flex-direction:column;align-items:center;gap:12px}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 44px;border-radius:15px;border:none;
+  background:var(--green);color:#fff;
+  font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;
+  text-decoration:none;box-shadow:0 8px 28px rgba(26,158,111,.35);
+  transition:background .15s,transform .15s,box-shadow .15s;
+}
+.btn-cta:hover{background:var(--green2);transform:translateY(-2px);box-shadow:0 16px 40px rgba(26,158,111,.45)}
+.btn-cta i{font-size:20px}
+.btn-cta2{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 38px;border-radius:15px;
+  border:1.5px solid rgba(245,158,11,.35);
+  background:transparent;color:var(--amber2);
+  font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;
+  text-decoration:none;transition:all .15s;
+}
+.btn-cta2:hover{background:var(--amber);color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,158,11,.4)}
+.btn-cta2 i{font-size:18px}
 
-  /* ── UTILS ── */
-  .divider { height: 1px; background: rgba(29,158,117,0.1); }
+/* ── FOOTER ── */
+footer{background:var(--text);padding:32px 20px;text-align:center}
+.footer-logo{font-size:16px;font-weight:900;color:#e2f5ed;margin-bottom:8px}
+.footer-dev{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px}
+.footer-av{width:32px;height:32px;border-radius:50%;background:rgba(125,211,176,.15);color:#7dd3b0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;border:1.5px solid rgba(125,211,176,.25)}
+.footer-name{font-size:12px;font-weight:700;color:rgba(226,245,237,.75)}
+.footer-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.footer-tag{font-size:10px;font-weight:700;padding:4px 12px;border-radius:100px;background:rgba(125,211,176,.08);color:rgba(125,211,176,.7)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.25);font-weight:500}
 
-  @media (max-width: 480px) {
-    .hero { padding: 40px 16px 0; }
-    .dl-card-body { padding: 22px 20px 18px; }
-    .dl-card-footer { padding: 12px 20px; }
-    .update-card-body { padding: 18px 20px 16px; }
-    .section { padding: 36px 16px; }
-    .features { grid-template-columns: 1fr 1fr; }
-    .version-compare { flex-direction: column; }
-    .ver-arrow { transform: rotate(90deg); }
-  }
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--text);color:#e2f5ed;
+  padding:12px 22px;border-radius:100px;
+  font-size:13px;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 30px rgba(0,0,0,.3);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .3s;
+  z-index:1000;pointer-events:none;opacity:0;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast i{font-size:17px;color:var(--green)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:480px){
+  .hero{padding:44px 16px 0}
+  .card-body,.update-body{padding:20px 18px 16px}
+  .section{padding:38px 16px}
+  .feats{grid-template-columns:1fr 1fr}
+  .ver-row{flex-direction:column}
+  .ver-arrow{transform:rotate(90deg);align-self:center}
+  .btn-cta,.btn-cta2{width:100%;justify-content:center}
+}
 </style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
-<nav class="nav">
-  <div class="nav-brand">
-    <div class="nav-icon"><i class="ti ti-device-mobile-check" aria-hidden="true"></i></div>
-    AONE Smart CBT
-  </div>
-  <a href="https://aone-smart.b-cdn.net/AONE%20Smart%20CBT%20V%201.3.apk" class="nav-btn">
-    <i class="ti ti-download" aria-hidden="true"></i>
-    Download
+<!-- CONFIG -->
+<script>
+const CFG = {
+  SUPABASE_URL: 'https://ivsbjlcwhlvanhlxnqrz.supabase.co',
+  SUPABASE_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2c2JqbGN3aGx2YW5obHhucXJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA5NDIyMjAsImV4cCI6MjA4NjUxODIyMH0.PHw7WFUl1rfNqP4M-9mhVwkaSVIvD2DdkmOLnlCyqlI',
+  SCHOOL: 'MIN 2 Sarolangun · Jambi · 2026',
+  DEV_NAME: 'Irwan Nurdian, S.Pd',
+  DEV_ROLE: 'Pengembang Aplikasi · MIN 2 Sarolangun',
+  DEV_INIT: 'IN',
+  YT_EMBED: 'https://www.youtube.com/embed/zES9Ylwt-ws',
+  YT_LINK: 'https://youtu.be/zES9Ylwt-ws',
+  FALLBACK: '#'
+};
+</script>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon"><i class="ti ti-device-mobile-check"></i></div>
+    <span class="nav-logo-text">AONE Smart CBT</span>
+  </a>
+  <a href="#download" class="nav-dl" id="nav-dl-btn">
+    <i class="ti ti-download"></i> Download
   </a>
 </nav>
 
-<!-- ── HERO ── -->
+<!-- HERO -->
 <section class="hero">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div class="fade-up fade-up-1">
-    <div class="badge">
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="badge-pill">
       <span class="badge-dot"></span>
-      MIN 2 Sarolangun · Jambi · 2026
+      <span id="school-txt">MIN 2 Sarolangun · Jambi · 2026</span>
     </div>
-  </div>
+    <h1>Download Aplikasi Siswa<br><em>AONE Smart CBT</em></h1>
+    <p class="hero-sub">Ikuti ujian online dengan mudah &amp; aman langsung dari HP-mu. Install, masukkan token dari pengawas, dan mulai ujian!</p>
 
-  <h1 class="hero-title fade-up fade-up-2">
-    Download Aplikasi Siswa<br>
-    <em>AONE Smart CBT</em>
-  </h1>
+    <!-- CARDS -->
+    <div class="cards-wrap" id="download">
 
-  <p class="hero-sub fade-up fade-up-3">
-    Ikuti ujian online dengan mudah &amp; aman langsung dari HP-mu. Cukup install, masukkan token dari pengawas, dan mulai ujian!
-  </p>
-
-  <!-- Download & Update Cards -->
-  <div class="dl-card-wrap fade-up fade-up-4" id="download">
-
-    <!-- ── DOWNLOAD BARU ── -->
-    <div class="dl-card">
-      <div class="dl-card-top"></div>
-      <div class="dl-card-body">
-        <div class="dl-app-info">
-          <div class="dl-app-icon">
-            <i class="ti ti-device-mobile-check" aria-hidden="true"></i>
-          </div>
-          <div>
-            <div class="dl-app-name">AONE Smart CBT — Siswa</div>
-            <div class="dl-app-meta">Android · Versi 1.3 · 2026</div>
-            <div class="dl-app-rating">
-              <i class="ti ti-star-filled" aria-hidden="true"></i>
-              <i class="ti ti-star-filled" aria-hidden="true"></i>
-              <i class="ti ti-star-filled" aria-hidden="true"></i>
-              <i class="ti ti-star-filled" aria-hidden="true"></i>
-              <i class="ti ti-star-filled" aria-hidden="true"></i>
-              <span>· Gratis</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="dl-specs">
-          <div class="dl-spec">
-            <i class="ti ti-database" aria-hidden="true"></i>
-            <div class="dl-spec-val">~8 MB</div>
-            <div class="dl-spec-key">Ukuran</div>
-          </div>
-          <div class="dl-spec">
-            <i class="ti ti-brand-android" aria-hidden="true"></i>
-            <div class="dl-spec-val">Android 6+</div>
-            <div class="dl-spec-key">Minimum</div>
-          </div>
-          <div class="dl-spec">
-            <i class="ti ti-currency-dollar" aria-hidden="true"></i>
-            <div class="dl-spec-val">Hemat</div>
-            <div class="dl-spec-key">Biaya</div>
-          </div>
-        </div>
-
-        <a href="https://aone-smart.b-cdn.net/AONE%20Smart%20CBT%20V%201.3.apk" class="btn-download">
-          <i class="ti ti-download" aria-hidden="true"></i>
-          Download Sekarang
-        </a>
-
-        <div class="dl-hint">
-          <i class="ti ti-scan" aria-hidden="true"></i>
-          Atau scan QR code dari gurumu untuk link langsung
-        </div>
-      </div>
-
-      <div class="dl-card-footer">
-        <div class="dev-avatar">IN</div>
-        <div>
-          <div class="dev-name">Irwan Nurdian, S.Pd</div>
-          <div class="dev-role">Pengembang Aplikasi · MIN 2 Sarolangun</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── UPDATE CARD ── -->
-    <div class="update-card fade-up fade-up-5" id="update">
-      <div class="update-card-top"></div>
-      <div class="update-card-body">
-
-        <div class="update-header">
-          <div class="update-title-row">
-            <div class="update-icon">
-              <i class="ti ti-refresh" aria-hidden="true"></i>
-            </div>
+      <!-- DOWNLOAD CARD -->
+      <div class="dl-card">
+        <div class="card-stripe"></div>
+        <div class="card-body">
+          <div class="app-info">
+            <div class="app-icon"><i class="ti ti-device-mobile-check"></i></div>
             <div>
-              <div class="update-name">Update Aplikasi</div>
-              <div class="update-sub">Sudah punya versi lama? Perbarui sekarang</div>
+              <div class="app-name">AONE Smart CBT — Siswa</div>
+              <div class="app-meta" id="app-meta">Android · Memuat versi...</div>
+              <div class="stars">
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+                <i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i>
+                <i class="ti ti-star-filled"></i>
+                <span>· Gratis · 100% Aman</span>
+              </div>
             </div>
           </div>
-          <div class="badge-new">
-            <i class="ti ti-sparkles" aria-hidden="true"></i>
-            BARU
+
+          <div class="specs">
+            <div class="spec"><i class="ti ti-database"></i><div class="spec-val" id="apk-size">~8 MB</div><div class="spec-key">Ukuran</div></div>
+            <div class="spec"><i class="ti ti-brand-android"></i><div class="spec-val">Android 6+</div><div class="spec-key">Min OS</div></div>
+            <div class="spec"><i class="ti ti-currency-dollar"></i><div class="spec-val">Gratis</div><div class="spec-key">Biaya</div></div>
+          </div>
+
+          <a href="#" class="btn-dl loading" id="btn-dl" data-dl>
+            <span class="spinner"></span>
+            Memuat...
+          </a>
+
+          <!-- QR TOGGLE -->
+          <button class="qr-toggle" id="qr-toggle" onclick="toggleQR()">
+            <i class="ti ti-qrcode"></i>
+            Tampilkan QR Code
+            <i class="ti ti-chevron-down"></i>
+          </button>
+          <div class="qr-box" id="qr-box">
+            <div class="qr-inner">
+              <div class="qr-frame" id="qr-code"></div>
+              <span class="qr-label">Scan dengan kamera HP untuk download langsung</span>
+            </div>
           </div>
         </div>
-
-        <div class="version-compare">
-          <div class="ver-chip old">
-            <div class="ver-label">Versi Lama</div>
-            <div class="ver-num">v 1.3</div>
+        <div class="card-footer">
+          <div class="dev-av" id="dev-av">IN</div>
+          <div>
+            <div class="dev-name" id="dev-name-el">Irwan Nurdian, S.Pd</div>
+            <div class="dev-role" id="dev-role-el">Pengembang Aplikasi · MIN 2 Sarolangun</div>
           </div>
-          <i class="ti ti-arrow-right ver-arrow" aria-hidden="true"></i>
-          <div class="ver-chip new-ver">
-            <div class="ver-label">Versi Terbaru</div>
-            <div class="ver-num">v 2.0</div>
-          </div>
-        </div>
-
-        <div class="update-changelog">
-          <div class="update-changelog-title">
-            <i class="ti ti-list-check" aria-hidden="true"></i>
-            Yang baru di versi 2.0
-          </div>
-          <ul>
-            <li>Performa lebih cepat & stabil saat ujian berlangsung</li>
-            <li>Perbaikan bug tampilan soal pada Android lama</li>
-            <li>Timer ujian kini lebih akurat & tidak tertinggal</li>
-            <li>Tampilan antarmuka lebih segar dan nyaman</li>
-          </ul>
-        </div>
-
-        <a href="https://aone-smart.b-cdn.net/AONE%20SMART%20CBT%20V%202.apk" class="btn-update">
-          <i class="ti ti-refresh" aria-hidden="true"></i>
-          Update ke Versi 2.0
-        </a>
-
-        <div class="update-hint">
-          <i class="ti ti-info-circle" aria-hidden="true"></i>
-          Uninstall versi lama terlebih dahulu jika diminta
         </div>
       </div>
+
+      <!-- UPDATE CARD -->
+      <div class="update-card">
+        <div class="amber-stripe"></div>
+        <div class="update-body">
+          <div class="update-header">
+            <div class="update-info-row">
+              <div class="update-ico"><i class="ti ti-refresh"></i></div>
+              <div>
+                <div class="update-title">Update Aplikasi</div>
+                <div class="update-sub">Sudah punya versi lama? Perbarui sekarang</div>
+              </div>
+            </div>
+            <div class="badge-new"><i class="ti ti-sparkles"></i> BARU</div>
+          </div>
+
+          <div class="ver-row">
+            <div class="ver-chip ver-old"><div class="ver-lbl">Versi Lama</div><div class="ver-num" id="ver-old">v —</div></div>
+            <i class="ti ti-arrow-right ver-arrow"></i>
+            <div class="ver-chip ver-new"><div class="ver-lbl">Versi Terbaru</div><div class="ver-num" id="ver-new">v —</div></div>
+          </div>
+
+          <div class="changelog">
+            <div class="changelog-hd"><i class="ti ti-list-check"></i> Yang baru di versi terbaru</div>
+            <ul id="changelog-list"><li>Memuat informasi update...</li></ul>
+          </div>
+
+          <a href="#" class="btn-update" id="btn-update" data-dl>
+            <i class="ti ti-refresh"></i>
+            <span id="btn-update-txt">Update ke Versi Terbaru</span>
+          </a>
+          <div class="update-hint"><i class="ti ti-info-circle"></i> Uninstall versi lama terlebih dahulu jika diminta</div>
+        </div>
+      </div>
+
     </div>
 
-  </div>
-
-  <!-- App preview mockup -->
-  <div class="app-preview">
-    <div class="phone-frame">
-      <div class="phone-screen">
-        <div class="phone-screen-header">
-          <div class="phone-screen-title">AONE Smart CBT</div>
-          <div class="phone-screen-badge">ONLINE</div>
-        </div>
-        <div class="phone-token-box">
-          <div class="phone-token-label">Masukkan Token Ujian</div>
-          <div class="phone-token-input">
-            <div class="phone-token-text">A1B2C3</div>
-            <div class="phone-token-icon"><i class="ti ti-key" aria-hidden="true"></i></div>
+    <!-- PHONE MOCKUP -->
+    <div class="mockup-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="screen-nav">
+            <span class="screen-nav-title">AONE Smart CBT</span>
+            <span class="screen-online">ONLINE</span>
           </div>
+          <div class="token-box">
+            <div class="token-lbl">Masukkan Token Ujian</div>
+            <div class="token-inp">
+              <span class="token-txt">A1B2C3</span>
+              <div class="token-ico"><i class="ti ti-key"></i></div>
+            </div>
+          </div>
+          <div class="start-btn">MULAI UJIAN →</div>
+          <div style="height:22px"></div>
         </div>
-        <div class="phone-start-btn">MULAI UJIAN →</div>
-        <div style="height:24px;"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── STATS ── -->
-<div class="stats-bar">
-  <div class="stat-item">
-    <div class="stat-num">100%</div>
-    <div class="stat-label">Gratis</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">&lt;1s</div>
-    <div class="stat-label">Waktu Muat</div>
-  </div>
-  <div class="stat-item">
-    <div class="stat-num">Anti-Lag</div>
-    <div class="stat-label">Stabil</div>
-  </div>
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n" id="st1">0%</div><div class="stat-l">Gratis</div></div>
+  <div class="stat"><div class="stat-n" id="st2">&lt;1s</div><div class="stat-l">Waktu Muat</div></div>
+  <div class="stat"><div class="stat-n" id="st3">v —</div><div class="stat-l">Versi Terkini</div></div>
 </div>
 
-<!-- ── CARA INSTALL ── -->
-<section class="section bg-white">
+<!-- CARA INSTALL -->
+<section class="section" style="background:var(--bg2)">
   <div class="section-label">Panduan Instalasi</div>
   <div class="section-title">Cara install aplikasi</div>
   <div class="section-sub">Ikuti langkah berikut agar aplikasi bisa terpasang di HP-mu</div>
-
   <div class="steps">
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">1</div>
-        <div class="step-connector"></div>
-      </div>
+    <div class="step reveal">
+      <div class="step-l"><div class="step-num">1</div><div class="step-line"></div></div>
       <div class="step-body">
-        <div class="step-title">Download file APK</div>
-        <div class="step-desc">Tekan tombol <strong>"Download Sekarang"</strong> di atas, atau scan QR code yang dibagikan gurumu.</div>
+        <div class="step-t">Download file APK</div>
+        <div class="step-d">Tekan tombol <strong>"Download Sekarang"</strong> di atas, atau scan QR code yang ditampilkan.</div>
       </div>
     </div>
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">2</div>
-        <div class="step-connector"></div>
-      </div>
+    <div class="step reveal">
+      <div class="step-l"><div class="step-num">2</div><div class="step-line"></div></div>
       <div class="step-body">
-        <div class="step-title">Izinkan install dari sumber lain</div>
-        <div class="step-desc">Buka file APK yang didownload — Android akan meminta izin. Pilih <strong>"Pengaturan"</strong> lalu aktifkan izin install.</div>
-        <div class="step-warn">
-          <i class="ti ti-alert-triangle" aria-hidden="true"></i>
-          <span>Jika muncul peringatan "Sumber tidak dikenal", ini normal untuk file APK di luar Play Store. Pilih <strong>Izinkan</strong> untuk melanjutkan.</span>
-        </div>
+        <div class="step-t">Izinkan install dari sumber lain</div>
+        <div class="step-d">Buka file APK → Android minta izin → pilih <strong>"Pengaturan"</strong> → aktifkan izin install.</div>
+        <div class="step-warn"><i class="ti ti-alert-triangle"></i><span>Peringatan "Sumber tidak dikenal" adalah normal untuk APK di luar Play Store. Pilih <strong>Izinkan</strong>.</span></div>
       </div>
     </div>
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">3</div>
-        <div class="step-connector"></div>
-      </div>
+    <div class="step reveal">
+      <div class="step-l"><div class="step-num">3</div><div class="step-line"></div></div>
       <div class="step-body">
-        <div class="step-title">Buka file APK &amp; install</div>
-        <div class="step-desc">Kembali ke file APK, tap lagi, lalu pilih <strong>"Pasang"</strong> atau <strong>"Install"</strong>. Tunggu hingga selesai.</div>
+        <div class="step-t">Buka APK & install</div>
+        <div class="step-d">Tap file APK lagi → pilih <strong>"Pasang"</strong> atau <strong>"Install"</strong> → tunggu selesai.</div>
       </div>
     </div>
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">4</div>
-      </div>
+    <div class="step reveal">
+      <div class="step-l"><div class="step-num">4</div><div class="step-line"></div></div>
       <div class="step-body">
-        <div class="step-title">Masukkan token &amp; mulai ujian!</div>
-        <div class="step-desc">Buka aplikasi AONE Smart CBT, masukkan token dari pengawas ruang, lalu ujian siap dimulai. Selamat mengerjakan!</div>
+        <div class="step-t">Aktifkan izin khusus</div>
+        <div class="step-d">Saat pertama buka, akan muncul permintaan izin. Aktifkan semua agar aplikasi berfungsi penuh.</div>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-l"><div class="step-num">5</div></div>
+      <div class="step-body">
+        <div class="step-t">Masukkan token & mulai ujian!</div>
+        <div class="step-d">Buka AONE Smart CBT, masukkan token dari pengawas, dan ujian siap dimulai. Selamat mengerjakan!</div>
       </div>
     </div>
   </div>
@@ -812,190 +694,274 @@
 
 <div class="divider"></div>
 
-<!-- ── VIDEO TUTORIAL ── -->
-<section class="section bg-green">
+<!-- IZIN -->
+<section class="section bg-alt">
+  <div class="section-label">Izin Aplikasi</div>
+  <div class="section-title">Izin yang perlu diaktifkan</div>
+  <div class="section-sub">Aktifkan sekali saat pertama buka — tidak perlu diulang</div>
+  <div class="perms">
+    <div class="perm reveal"><div class="perm-n">1</div><div><div class="perm-t">Device Admin</div><div class="perm-d">Diperlukan untuk mengunci layar HP saat ujian berlangsung dari jarak jauh.</div><span class="perm-badge">✓ Aktifkan sekali</span></div></div>
+    <div class="perm reveal"><div class="perm-n">2</div><div><div class="perm-t">Tampil di Atas App Lain</div><div class="perm-d">Agar pengawas bisa kirim pesan yang langsung muncul di layarmu.</div><span class="perm-badge">✓ Aktifkan di Pengaturan</span></div></div>
+    <div class="perm reveal"><div class="perm-n">3</div><div><div class="perm-t">Accessibility Service</div><div class="perm-d">Digunakan untuk mengawasi aktivitas app selama ujian berlangsung.</div><span class="perm-badge">✓ Aktifkan di Pengaturan</span></div></div>
+    <div class="perm reveal"><div class="perm-n">4</div><div><div class="perm-t">Notifikasi</div><div class="perm-d">Agar bisa menerima pengumuman dan perintah dari pengawas ruang.</div><span class="perm-badge">✓ Izinkan saat diminta</span></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VIDEO -->
+<section class="section" style="background:var(--bg2)">
   <div class="section-label">Video Panduan</div>
-  <div class="section-title">Bagaimana cara menggunakan aplikasi?</div>
-  <div class="section-sub">Tonton video tutorial langkah demi langkah berikut ini</div>
-
-  <div class="tutorial-card">
-    <div class="tutorial-inner">
-      <div class="tutorial-video">
-        <div class="video-wrapper">
-          <iframe
-            id="yt-iframe"
-            src="https://www.youtube.com/embed/zES9Ylwt-ws"
-            title="Tutorial Penggunaan Aplikasi AONE Smart CBT"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
-        </div>
-      </div>
-      <div class="tutorial-info">
-        <h3>Tutorial Penggunaan Aplikasi AONE Smart CBT</h3>
-        <p>Panduan lengkap penggunaan aplikasi AONE Smart CBT.</p>
-        <a class="tutorial-link" href="https://youtu.be/zES9Ylwt-ws?si=t2h3Y1HsBw_wWhxB" target="_blank" rel="noopener">
-          <i class="ti ti-brand-youtube" aria-hidden="true"></i>
-          Tonton di YouTube
-        </a>
-      </div>
+  <div class="section-title">Cara menggunakan aplikasi</div>
+  <div class="section-sub">Tonton tutorial langkah demi langkah berikut</div>
+  <div class="tut-card reveal">
+    <div class="vid-wrap">
+      <iframe id="yt-frame" src="https://www.youtube.com/embed/zES9Ylwt-ws" title="Tutorial AONE Smart CBT" allowfullscreen loading="lazy"></iframe>
     </div>
+    <div class="tut-title">Tutorial Penggunaan AONE Smart CBT</div>
+    <div class="tut-desc">Panduan lengkap dari install hingga selesai ujian.</div>
+    <a class="tut-link" id="yt-link" href="https://youtu.be/zES9Ylwt-ws" target="_blank" rel="noopener"><i class="ti ti-brand-youtube"></i> Tonton di YouTube</a>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- ── SYARAT HP ── -->
-<section class="section bg-white">
+<!-- REQUIREMENTS -->
+<section class="section bg-alt">
   <div class="section-label">Persyaratan Perangkat</div>
   <div class="section-title">Spesifikasi minimum HP</div>
-  <div class="section-sub">Pastikan HP-mu memenuhi persyaratan berikut sebelum install</div>
-
+  <div class="section-sub">Pastikan HP-mu memenuhi syarat sebelum install</div>
   <div class="reqs">
-    <div class="req">
-      <i class="ti ti-brand-android" aria-hidden="true"></i>
-      <div>
-        <div class="req-title">Android 6.0+</div>
-        <div class="req-desc">Marshmallow ke atas</div>
-      </div>
-    </div>
-    <div class="req">
-      <i class="ti ti-cpu" aria-hidden="true"></i>
-      <div>
-        <div class="req-title">RAM 2 GB</div>
-        <div class="req-desc">Minimum 2 GB RAM</div>
-      </div>
-    </div>
-    <div class="req">
-      <i class="ti ti-database" aria-hidden="true"></i>
-      <div>
-        <div class="req-title">10 MB bebas</div>
-        <div class="req-desc">Ruang penyimpanan</div>
-      </div>
-    </div>
-    <div class="req">
-      <i class="ti ti-wifi" aria-hidden="true"></i>
-      <div>
-        <div class="req-title">Koneksi internet</div>
-        <div class="req-desc">WiFi atau data seluler</div>
-      </div>
-    </div>
+    <div class="req reveal"><i class="ti ti-brand-android"></i><div><div class="req-t">Android 6.0+</div><div class="req-d">Marshmallow ke atas</div></div></div>
+    <div class="req reveal"><i class="ti ti-cpu"></i><div><div class="req-t">RAM 2 GB</div><div class="req-d">Minimum 2 GB RAM</div></div></div>
+    <div class="req reveal"><i class="ti ti-database"></i><div><div class="req-t">10 MB bebas</div><div class="req-d">Ruang penyimpanan</div></div></div>
+    <div class="req reveal"><i class="ti ti-wifi"></i><div><div class="req-t">Koneksi internet</div><div class="req-d">WiFi atau data seluler</div></div></div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- ── FITUR ── -->
-<section class="section bg-green">
+<!-- FITUR -->
+<section class="section" style="background:var(--bg2)">
   <div class="section-label">Fitur Aplikasi</div>
   <div class="section-title">Apa yang bisa dilakukan siswa?</div>
   <div class="section-sub">Semua yang kamu butuhkan saat ujian online</div>
-
-  <div class="features">
-    <div class="feat">
-      <i class="ti ti-lock" aria-hidden="true"></i>
-      <div>
-        <div class="feat-title">Token aman</div>
-        <div class="feat-desc">Masuk ujian hanya dengan token dari pengawas ruang</div>
-      </div>
-    </div>
-    <div class="feat">
-      <i class="ti ti-clock" aria-hidden="true"></i>
-      <div>
-        <div class="feat-title">Timer otomatis</div>
-        <div class="feat-desc">Waktu ujian terhitung otomatis dan terlihat jelas</div>
-      </div>
-    </div>
-    <div class="feat">
-      <i class="ti ti-chart-bar" aria-hidden="true"></i>
-      <div>
-        <div class="feat-title">Nilai instan</div>
-        <div class="feat-desc">Hasil ujian langsung terlihat begitu selesai mengerjakan</div>
-      </div>
-    </div>
-    <div class="feat">
-      <i class="ti ti-device-mobile" aria-hidden="true"></i>
-      <div>
-        <div class="feat-title">Ringan &amp; cepat</div>
-        <div class="feat-desc">Berjalan mulus bahkan di HP dengan spesifikasi rendah</div>
-      </div>
-    </div>
-    <div class="feat">
-      <i class="ti ti-shield-check" aria-hidden="true"></i>
-      <div>
-        <div class="feat-title">Anti-contek</div>
-        <div class="feat-desc">Sistem pengawasan terintegrasi selama ujian berlangsung</div>
-      </div>
-    </div>
-    <div class="feat">
-      <i class="ti ti-refresh" aria-hidden="true"></i>
-      <div>
-        <div class="feat-title">Auto-save jawaban</div>
-        <div class="feat-desc">Jawaban tersimpan otomatis, tidak perlu khawatir koneksi putus</div>
-      </div>
-    </div>
+  <div class="feats">
+    <div class="feat reveal"><i class="ti ti-lock"></i><div><div class="feat-t">Token aman</div><div class="feat-d">Masuk ujian hanya dengan token dari pengawas ruang</div></div></div>
+    <div class="feat reveal"><i class="ti ti-clock"></i><div><div class="feat-t">Timer otomatis</div><div class="feat-d">Waktu ujian terhitung otomatis dan terlihat jelas</div></div></div>
+    <div class="feat reveal"><i class="ti ti-chart-bar"></i><div><div class="feat-t">Nilai instan</div><div class="feat-d">Hasil ujian langsung terlihat begitu selesai mengerjakan</div></div></div>
+    <div class="feat reveal"><i class="ti ti-device-mobile"></i><div><div class="feat-t">Ringan & cepat</div><div class="feat-d">Berjalan mulus bahkan di HP spesifikasi rendah</div></div></div>
+    <div class="feat reveal"><i class="ti ti-shield-check"></i><div><div class="feat-t">Anti-contek</div><div class="feat-d">Sistem pengawasan terintegrasi selama ujian berlangsung</div></div></div>
+    <div class="feat reveal"><i class="ti ti-refresh"></i><div><div class="feat-t">Auto-save jawaban</div><div class="feat-d">Jawaban tersimpan otomatis, tidak khawatir koneksi putus</div></div></div>
   </div>
 </section>
 
-<!-- ── FINAL CTA ── -->
-<div class="cta-section">
+<!-- CTA -->
+<div class="cta">
   <h2>Siap ikut ujian?</h2>
   <p>Download atau perbarui aplikasinya sekarang dan tunjukkan kemampuan terbaikmu!</p>
-  <div class="cta-buttons">
-    <a href="https://aone-smart.b-cdn.net/AONE%20Smart%20CBT%20V%201.3.apk" class="btn-cta">
-      <i class="ti ti-download" aria-hidden="true"></i>
-      Download Aplikasi Siswa
-    </a>
-    <a href="https://aone-smart.b-cdn.net/AONE%20Smart%20CBT%20V%201.3.apk" class="btn-cta-update">
-      <i class="ti ti-refresh" aria-hidden="true"></i>
-      Update ke Versi Terbaru
-    </a>
+  <div class="cta-btns">
+    <a href="#" class="btn-cta" data-dl><i class="ti ti-download"></i> Download Aplikasi Siswa</a>
+    <a href="#" class="btn-cta2" data-dl><i class="ti ti-refresh"></i> Update ke Versi Terbaru</a>
   </div>
 </div>
 
-<!-- ── FOOTER ── -->
+<!-- FOOTER -->
 <footer>
-  <div class="footer-brand">AONE Smart CBT</div>
+  <div class="footer-logo">AONE Smart CBT</div>
   <div class="footer-dev">
-    <div class="footer-av">IN</div>
-    <div class="footer-name">Irwan Nurdian, S.Pd — Pengembang</div>
+    <div class="footer-av" id="footer-av">IN</div>
+    <div class="footer-name" id="footer-name">Irwan Nurdian, S.Pd — Pengembang</div>
   </div>
   <div class="footer-tags">
     <span class="footer-tag">MIN 2 Sarolangun</span>
     <span class="footer-tag">Jambi</span>
     <span class="footer-tag">2026</span>
   </div>
-  <div style="height:14px;"></div>
   <div class="footer-copy">© 2026 AONE Smart CBT · Hak cipta dilindungi</div>
 </footer>
 
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toast-msg">Memulai download...</span></div>
+
 <script>
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const id = a.getAttribute('href').slice(1);
-      const el = document.getElementById(id);
-      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-  });
+// Init from config
+document.getElementById('school-txt').textContent = CFG.SCHOOL;
+document.getElementById('dev-av').textContent = CFG.DEV_INIT;
+document.getElementById('dev-name-el').textContent = CFG.DEV_NAME;
+document.getElementById('dev-role-el').textContent = CFG.DEV_ROLE;
+document.getElementById('footer-av').textContent = CFG.DEV_INIT;
+document.getElementById('footer-name').textContent = CFG.DEV_NAME + ' — Pengembang';
+document.getElementById('yt-frame').src = CFG.YT_EMBED;
+document.getElementById('yt-link').href = CFG.YT_LINK;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-        observer.unobserve(entry.target);
+let apkUrl = CFG.FALLBACK;
+let qrGenerated = false;
+
+function applyVersionData(data) {
+  const latest = data[0];
+  const prev = data[1];
+  apkUrl = latest.apk_url;
+
+  const year = new Date(latest.created_at).getFullYear();
+  document.getElementById('app-meta').textContent = `Android · Versi ${latest.version_name} · ${year}`;
+
+  const btn = document.getElementById('btn-dl');
+  btn.href = apkUrl;
+  btn.classList.remove('loading');
+  btn.innerHTML = `<i class="ti ti-download"></i> Download Sekarang — v${latest.version_name}`;
+
+  document.querySelectorAll('[data-dl]').forEach(el => { el.href = apkUrl; });
+
+  document.getElementById('btn-update').href = apkUrl;
+  document.getElementById('btn-update-txt').textContent = `Update ke v${latest.version_name}`;
+  document.getElementById('ver-new').textContent = `v ${latest.version_name}`;
+  document.getElementById('ver-old').textContent = prev ? `v ${prev.version_name}` : 'v —';
+  document.getElementById('st3').textContent = `v ${latest.version_name}`;
+  document.getElementById('nav-dl-btn').href = apkUrl;
+
+  const ul = document.getElementById('changelog-list');
+  ul.innerHTML = latest.changelog
+    ? latest.changelog.split('\n').filter(l=>l.trim()).map(l=>`<li>${l.trim()}</li>`).join('')
+    : `<li>Versi ${latest.version_name} — Perbaikan dan peningkatan performa</li>`;
+}
+
+function applyFallback(reason) {
+  const btn = document.getElementById('btn-dl');
+  btn.classList.remove('loading');
+
+  // Diagnose reason
+  const isNetwork = reason && (reason.message === 'Failed to fetch' || reason.name === 'TypeError');
+  const isAuth = reason && reason.status === 401;
+  const isRLS = reason && reason.status === 406;
+
+  let hint = '';
+  if (isNetwork) hint = ' (Periksa koneksi internet atau CORS Supabase)';
+  else if (isAuth) hint = ' (API key tidak valid)';
+  else if (isRLS) hint = ' (Aktifkan RLS policy SELECT untuk anon di tabel apk_versions)';
+
+  console.warn(`[AONE CBT] Supabase gagal${hint}:`, reason);
+
+  if (CFG.FALLBACK && CFG.FALLBACK !== '#') {
+    btn.href = CFG.FALLBACK;
+    btn.innerHTML = `<i class="ti ti-download"></i> Download Sekarang`;
+    document.querySelectorAll('[data-dl]').forEach(el => { el.href = CFG.FALLBACK; });
+  } else {
+    // No fallback — show error state on button
+    btn.style.background = 'var(--amber)';
+    btn.innerHTML = `<i class="ti ti-alert-triangle"></i> Gagal memuat — coba refresh`;
+    btn.onclick = (e) => { e.preventDefault(); loadVersions(); };
+  }
+}
+
+async function fetchSupabase(retries = 3, delayMs = 1500) {
+  const url = `${CFG.SUPABASE_URL}/rest/v1/apk_versions?order=version_code.desc&limit=2&select=version_name,version_code,apk_url,changelog,created_at`;
+  const opts = { headers: { 'apikey': CFG.SUPABASE_KEY, 'Authorization': `Bearer ${CFG.SUPABASE_KEY}` } };
+
+  for (let i = 0; i < retries; i++) {
+    try {
+      const r = await fetch(url, opts);
+      if (r.status === 401) { const e = new Error('Unauthorized'); e.status = 401; throw e; }
+      if (r.status === 406) { const e = new Error('RLS blocked'); e.status = 406; throw e; }
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const data = await r.json();
+      if (!data || !data.length) throw new Error('No data in table');
+      return data;
+    } catch(e) {
+      // Don't retry auth errors — they won't recover
+      if (e.status === 401 || e.status === 406) throw e;
+      if (i < retries - 1) {
+        console.warn(`[AONE CBT] Retry ${i+1}/${retries-1}...`);
+        await new Promise(res => setTimeout(res, delayMs));
+      } else {
+        throw e;
       }
-    });
-  }, { threshold: 0.12 });
+    }
+  }
+}
 
-  document.querySelectorAll('.req, .feat, .step').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    observer.observe(el);
+async function loadVersions() {
+  try {
+    const data = await fetchSupabase();
+    applyVersionData(data);
+  } catch(e) {
+    applyFallback(e);
+  }
+}
+
+// Animate stat counter
+function animateStat(id, target, suffix='') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (target === null) return;
+  let cur = 0;
+  const step = target / 40;
+  const t = setInterval(() => {
+    cur = Math.min(cur + step, target);
+    el.textContent = Math.round(cur) + suffix;
+    if (cur >= target) clearInterval(t);
+  }, 30);
+}
+setTimeout(() => animateStat('st1', 100, '%'), 400);
+
+// QR Code
+function toggleQR() {
+  const box = document.getElementById('qr-box');
+  const btn = document.getElementById('qr-toggle');
+  const open = box.classList.toggle('open');
+  btn.classList.toggle('open', open);
+
+  if (open) {
+    btn.innerHTML = `<i class="ti ti-qrcode"></i> Sembunyikan QR Code <i class="ti ti-chevron-down"></i>`;
+    if (!qrGenerated && apkUrl && apkUrl !== '#') {
+      new QRCode(document.getElementById('qr-code'), {
+        text: apkUrl,
+        width: 160, height: 160,
+        colorDark: '#0a2318', colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      qrGenerated = true;
+    }
+  } else {
+    btn.innerHTML = `<i class="ti ti-qrcode"></i> Tampilkan QR Code <i class="ti ti-chevron-down"></i>`;
+  }
+}
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Download click feedback
+document.addEventListener('click', e => {
+  const dl = e.target.closest('[data-dl]');
+  if (dl && dl.href && dl.href !== '#' && !dl.href.endsWith('#')) {
+    showToast('Memulai download...');
+  }
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
   });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('visible'); observer.unobserve(en.target); }
+  });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Init
+loadVersions();
 </script>
 </body>
 </html>
